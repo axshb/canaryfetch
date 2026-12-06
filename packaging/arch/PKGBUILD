@@ -8,7 +8,7 @@ license=('MIT')
 depends=('glibc' 'pacman-contrib' 'curl')
 makedepends=('nim')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('09ca0877472f0236a0555ba0245a873af7ebfa951b558d6fe90d92a1bdccedd7')
 
 build() {
   cd "$pkgname-$pkgver"
