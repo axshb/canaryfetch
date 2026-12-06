@@ -12,11 +12,17 @@ It prints from a cache in well under a millisecond (tested at around 0.5ms). Whe
 
 ## Install
 
-Installs through pacman, so `sudo pacman -Rns canaryfetch` removes it:
+Arch (installs through pacman, so `sudo pacman -Rns canaryfetch` removes it):
 
 ```sh
 git clone https://github.com/axshx/canaryfetch && cd canaryfetch/packaging/arch
 makepkg -si
+```
+
+Nix, on an Arch system (it still uses Arch's `checkupdates` and `curl`):
+
+```sh
+nix profile install github:axshx/canaryfetch
 ```
 
 The cache and your config live in `~/.cache/canaryfetch` and
@@ -32,7 +38,8 @@ fastfetch; canaryfetch
 
 ## Config
 
-Copy `/usr/share/doc/canaryfetch/config.example.ini` to
+Copy `/usr/share/doc/canaryfetch/config.example.ini` (with Nix,
+`~/.nix-profile/share/doc/canaryfetch/config.example.ini`) to
 `~/.config/canaryfetch/config.ini`:
 
 ```ini
