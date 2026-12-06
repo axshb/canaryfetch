@@ -1,0 +1,25 @@
+pkgname=canaryfetch
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Pending updates, last upgrade and Arch news for your shell'
+arch=('x86_64' 'aarch64')
+url='https://github.com/axshx/canaryfetch'
+license=('MIT')
+depends=('glibc' 'pacman-contrib' 'curl')
+makedepends=('nim')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  nim c -d:release --hints:off --nimcache:"$srcdir/nimcache" \
+    --passC:"$CFLAGS" --passL:"$LDFLAGS" canaryfetch.nim
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 canaryfetch "$pkgdir/usr/bin/canaryfetch"
+  install -Dm644 config.example.ini "$pkgdir/usr/share/doc/$pkgname/config.example.ini"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
