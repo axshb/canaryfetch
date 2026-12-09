@@ -2,7 +2,7 @@ import std/[parsecfg, os, appdirs, paths, strutils, terminal]
 
 const colorNames = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
-proc ansiCode(name, fallback: string): string =
+proc ansiCode*(name, fallback: string): string =
   let name = name.strip().toLowerAscii()
   if name == "none":
     return ""

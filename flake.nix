@@ -23,6 +23,13 @@
             runHook postBuild
           '';
 
+          doCheck = true;
+          checkPhase = ''
+            runHook preCheck
+            nim r --hints:off --nimcache:$TMPDIR/testcache tests/tests.nim
+            runHook postCheck
+          '';
+
           # checkupdates and curl come from the host; a PATH wrapper would slow startup
           installPhase = ''
             runHook preInstall

@@ -30,15 +30,17 @@ proc getLastUpgrade(): string =
       lastLine = line
   return lastLine[0 .. lastLine.find(']')]
 
-proc writeToCache(time: string, count: int, news: string) =
-  let data = &"{count} updates pending\nlast upgraded: {time}\nnews: {news}"
+proc writeToCache(time: string, count: int, news: seq[string]) =
+  var data = &"{count} updates pending\nlast upgraded: {time}"
+  for item in news:
+    data.add(&"\nnews: {item}")
   createDir(cacheFilePath.parentDir)
   writeFile(cacheFilePath, data)
 
 proc runCacheUpdate() =
   let rawUpgradeTime = getLastUpgrade()
   let lastUpgradeTime = rawUpgradeTime.strip(chars = {'[', ']'}).replace("T", " ").split('+')[0]
-  var news: string
+  var news: seq[string]
   try:
     news = getNewsSince(rawUpgradeTime)
   except CatchableError:

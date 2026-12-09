@@ -1,6 +1,6 @@
 # canaryfetch
 
-A tiny pacman status line for your shell. It shows pending updates, when you last upgraded, and the latest Arch news posted since then, so you see "manual intervention required" before you `-Syu`, not after.
+A tiny pacman status line for your shell. It shows pending updates, when you last upgraded, and any Arch news posted since then, so you see "manual intervention required" before you `-Syu`, not after.
 
 ```
 72 updates pending
