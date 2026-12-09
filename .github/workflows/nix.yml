@@ -18,3 +18,13 @@ jobs:
           path: flake.lock
       - run: nix build -L
       - run: ./result/bin/canaryfetch
+
+  test:
+    name: unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nim r --hints:off tests/tests.nim
