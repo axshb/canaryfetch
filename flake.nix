@@ -41,7 +41,7 @@
           meta = {
             description = "Pending updates, last upgrade and Arch news for your shell";
             homepage = "https://github.com/axshx/canaryfetch";
-            license = pkgs.lib.licenses.mit;
+            license = pkgs.lib.licenses.gpl3Only;
             platforms = pkgs.lib.platforms.linux;
             mainProgram = "canaryfetch";
           };

@@ -52,3 +52,7 @@ warning = yellow
 Colours are ANSI names (`black` `red` `green` `yellow` `blue` `magenta`
 `cyan` `white`, `bright_<colour>`, or `none`), so they follow your terminal
 theme. Output is plain when piped or when `NO_COLOR` is set.
+
+## License
+
+Copyright (c) 2026 axshx. [GPL-3.0](LICENSE).
